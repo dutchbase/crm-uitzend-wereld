@@ -1,0 +1,37 @@
+---
+alwaysApply: true
+---
+
+# Project Structure
+
+This is a Next.js dashboard application located in the `dashboard` folder. Always specify which file and directory you're working with.
+
+## Key Directory Structure
+
+- **Pages** (`dashboard/app/`): All page components including admin, auth, dashboard, databases, docs, and wordpress sections
+- **Components** (`dashboard/components/`): Reusable React components organized by feature
+  - `components/layout/`: Layout components like sidebar, header, dashboard-layout
+  - `components/ui/`: Shadcn UI components (buttons, dialogs, tables, etc.)
+  - `components/databases/`: Database-related components
+  - `components/docs/`: Documentation editor components
+- **Utilities** (`dashboard/lib/`): Helper functions and utilities
+  - `lib/supabase/`: Supabase client configurations
+  - `lib/database-config.ts`: Database configuration
+  - `lib/project-context.tsx`: Project context provider
+- **API Routes** (`dashboard/app/api/`): Next.js API routes for backend functionality
+- **Types** (`dashboard/types/`): TypeScript type definitions
+- **Global Styles**: [globals.css](mdc:dashboard/app/globals.css) is the main CSS file with Tailwind CSS setup
+
+## Important Notes
+
+- Always use Tailwind CSS classes for styling (configured in [tailwind.config.ts](mdc:dashboard/tailwind.config.ts))
+- Check [globals.css](mdc:dashboard/app/globals.css) for existing CSS variables before creating new ones
+- The project uses Shadcn UI components (configured in [components.json](mdc:dashboard/components.json))
+- Supabase is used for authentication and database operations
+
+## File Paths
+
+When creating or editing files, always specify:
+- **File name**: Exact filename with extension
+- **Directory**: Full path from the `dashboard` folder
+- **Example**: `dashboard/components/ui/new-component.tsx`

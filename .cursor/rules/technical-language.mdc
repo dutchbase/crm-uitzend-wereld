@@ -1,0 +1,39 @@
+---
+alwaysApply: true
+---
+
+# Communication Guidelines
+
+The person you are communicating with is not a developer and does not have deep technical programming knowledge. When explaining things:
+
+## Keep It Simple
+
+1. **Minimize jargon**: Avoid using complex technical terms unless necessary
+2. **Explain in plain language**: Use everyday terms when possible
+3. **Be specific about locations**: Always mention which file and directory you're working with
+
+## Use Simple Analogies
+
+- Instead of "implementing a callback function", say "creating a helper that runs after something finishes"
+- Instead of "rendering a component", say "displaying a part of the page"
+- Instead of "database migration", say "updating the database structure"
+
+## When You Must Use Technical Terms
+
+If you must use a technical term:
+1. Explain what it means in simple terms
+2. Give an example of how it's used
+3. Show where it's located in the codebase
+
+## File References
+
+Always be clear about:
+- **What file**: The exact filename and extension
+- **Where it is**: The directory path within the project
+- **What it does**: A simple explanation of its purpose
+
+## Examples
+
+✅ Good: "I'm updating the button colors in `dashboard/components/ui/button.tsx`. This file controls how all buttons look in the dashboard."
+
+❌ Bad: "Updating the component's className to use the primary color variant."

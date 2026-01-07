@@ -1,0 +1,38 @@
+---
+globs: dashboard/components/**/*.tsx,*.tsx
+---
+
+# Component Guidelines
+
+## Component Organization
+
+Components are organized by feature in `dashboard/components/`:
+
+- **Layout** (`components/layout/`): [sidebar.tsx](mdc:dashboard/components/layout/sidebar.tsx), [header.tsx](mdc:dashboard/components/layout/header.tsx), [dashboard-layout.tsx](mdc:dashboard/components/layout/dashboard-layout.tsx), [auth-button.tsx](mdc:dashboard/components/layout/auth-button.tsx), [project-selector.tsx](mdc:dashboard/components/layout/project-selector.tsx)
+- **UI** (`components/ui/`): Shadcn UI components like [button.tsx](mdc:dashboard/components/ui/button.tsx), [card.tsx](mdc:dashboard/components/ui/card.tsx), [dialog.tsx](mdc:dashboard/components/ui/dialog.tsx), [table.tsx](mdc:dashboard/components/ui/table.tsx)
+- **Feature-specific**: [components/databases/](mdc:dashboard/components/databases/), [components/docs/](mdc:dashboard/components/docs/)
+
+## Creating New Components
+
+1. **Choose the right location**:
+   - UI components → `dashboard/components/ui/`
+   - Layout components → `dashboard/components/layout/`
+   - Feature components → `dashboard/components/[feature-name]/`
+
+2. **Follow existing patterns**: Look at similar components for code structure
+
+3. **Use existing UI components**: Import from `dashboard/components/ui/` instead of building from scratch
+
+4. **Styling**: Use Tailwind classes (see [styling-guide.mdc](mdc:.cursor/rules/styling-guide.mdc))
+
+## Import Paths
+
+- Use `@/components` alias (configured in [components.json](mdc:dashboard/components.json))
+- Use `@/lib/utils` for utility functions
+
+## Best Practices
+
+- Keep components small and focused
+- Use TypeScript for type safety
+- Handle loading and error states
+- Use the Supabase client from `lib/supabase/` for database operations

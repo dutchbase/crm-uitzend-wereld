@@ -1,0 +1,40 @@
+---
+globs: *.css,*.tsx,*.ts,*.jsx,*.js
+---
+
+# Styling and CSS Guidelines
+
+## CSS File Location
+
+Always use [globals.css](mdc:dashboard/app/globals.css) located at `dashboard/app/globals.css` for all custom styles.
+
+## Before Adding New Styles
+
+1. **Check existing CSS variables** in [globals.css](mdc:dashboard/app/globals.css):
+   - Background colors: `--background`, `--card`, `--popover`
+   - Text colors: `--foreground`, `--primary-foreground`, `--muted-foreground`
+   - Border colors: `--border`, `--input`, `--ring`
+   - Brand colors: `--primary`, `--secondary`, `--accent`, `--destructive`
+   - Use these variables with `hsl(var(--variable-name))`
+
+2. **Check Tailwind config** [tailwind.config.ts](mdc:dashboard/tailwind.config.ts) for custom colors and utilities
+
+3. **Avoid creating duplicates** - if a style already exists, use it
+
+## Tailwind CSS Usage
+
+- Use Tailwind utility classes for most styling
+- Dark mode is supported via `dark:` prefix
+- Colors are configured to use CSS variables from [globals.css](mdc:dashboard/app/globals.css)
+- Custom components defined in `@layer base` should reference existing variables
+
+## ProseMirror Editor Styles
+
+The [globals.css](mdc:dashboard/app/globals.css) file includes TipTap/ProseMirror editor styles (lines 62-138). These should be reused rather than recreated.
+
+## Adding Custom Styles
+
+If you must add custom CSS:
+1. Add to [globals.css](mdc:dashboard/app/globals.css) in the appropriate `@layer`
+2. Use existing CSS variables when possible
+3. Don't duplicate existing styles

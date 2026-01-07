@@ -1,0 +1,44 @@
+---
+globs: dashboard/app/api/**/*.ts
+---
+
+# API Routes Guidelines
+
+## API Route Structure
+
+All API routes are in `dashboard/app/api/` organized by feature:
+
+- **Authentication**: `app/auth/callback/` - OAuth callbacks
+- **Documentation API**: `app/api/docs/` - Document management endpoints
+  - `documents/route.ts` - CRUD for documents
+  - `folders/route.ts` - Folder management
+  - `search/route.ts` - Document search
+  - `tags/route.ts` - Tag management
+  - `upload/route.ts` - File uploads
+
+## Database Operations
+
+When creating database operations:
+- Use Supabase client from `lib/supabase/server.ts` for server-side operations
+- Use `lib/database-config.ts` for database configuration
+- Check `lib/supabase-schema*.sql` for available tables and relationships
+
+## Error Handling
+
+Always include proper error handling:
+- Return appropriate HTTP status codes
+- Provide meaningful error messages
+- Log errors for debugging
+
+## Type Safety
+
+Use TypeScript types from `dashboard/types/`:
+- `types/documentation.ts` for document-related types
+- `types/project.ts` for project-related types
+
+## Integration
+
+API routes integrate with:
+- Supabase for data storage
+- WordPress via `lib/wordpress/client.ts` for WordPress integration
+- Caching via `lib/cache-utils.ts` and `lib/database-table-cache.ts`
