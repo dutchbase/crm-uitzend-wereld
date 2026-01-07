@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useCanAccess } from "ra-core";
+import { useCanAccess, useTranslate } from "ra-core";
 import {
   Settings,
   Users,
@@ -33,6 +33,7 @@ import { UnlockRequestsTab } from "./tabs/UnlockRequestsTab";
  */
 export function AdminSettingsPage() {
   const [activeTab, setActiveTab] = useState("users");
+  const translate = useTranslate();
 
   // Check if user has admin access
   const { canAccess, isPending } = useCanAccess({
@@ -64,10 +65,13 @@ export function AdminSettingsPage() {
           <CardContent className="py-12">
             <div className="flex flex-col items-center justify-center text-center">
               <ShieldAlert className="h-16 w-16 text-destructive mb-4" />
-              <h2 className="text-2xl font-semibold mb-2">Access Denied</h2>
+              <h2 className="text-2xl font-semibold mb-2">
+                {translate("crm.admin.accessDenied", { _: "Access Denied" })}
+              </h2>
               <p className="text-muted-foreground max-w-md">
-                You don't have permission to access admin settings. This section
-                is only available to administrators.
+                {translate("crm.admin.accessDeniedDescription", {
+                  _: "You don't have permission to access admin settings. This section is only available to administrators.",
+                })}
               </p>
             </div>
           </CardContent>
@@ -82,35 +86,47 @@ export function AdminSettingsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Settings className="h-6 w-6" />
-            Admin Settings
+            {translate("crm.admin.settings")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground mb-6">
-            Manage users, taxonomy, audit logs, unlock requests, and system configuration.
+            {translate("crm.admin.description", {
+              _: "Manage users, taxonomy, audit logs, unlock requests, and system configuration.",
+            })}
           </p>
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="users" className="flex items-center gap-2">
                 <Users className="h-4 w-4" />
-                <span className="hidden sm:inline">Users</span>
+                <span className="hidden sm:inline">
+                  {translate("crm.admin.tabs.users", { _: "Users" })}
+                </span>
               </TabsTrigger>
               <TabsTrigger value="taxonomy" className="flex items-center gap-2">
                 <Tag className="h-4 w-4" />
-                <span className="hidden sm:inline">Taxonomy</span>
+                <span className="hidden sm:inline">
+                  {translate("crm.admin.tabs.taxonomy", { _: "Taxonomy" })}
+                </span>
               </TabsTrigger>
               <TabsTrigger value="audit" className="flex items-center gap-2">
                 <FileText className="h-4 w-4" />
-                <span className="hidden sm:inline">Audit Logs</span>
+                <span className="hidden sm:inline">
+                  {translate("crm.admin.tabs.auditLogs", { _: "Audit Logs" })}
+                </span>
               </TabsTrigger>
               <TabsTrigger value="unlocks" className="flex items-center gap-2">
                 <Unlock className="h-4 w-4" />
-                <span className="hidden sm:inline">Unlocks</span>
+                <span className="hidden sm:inline">
+                  {translate("crm.admin.tabs.unlocks", { _: "Unlocks" })}
+                </span>
               </TabsTrigger>
               <TabsTrigger value="system" className="flex items-center gap-2">
                 <Cog className="h-4 w-4" />
-                <span className="hidden sm:inline">System</span>
+                <span className="hidden sm:inline">
+                  {translate("crm.admin.tabs.system", { _: "System" })}
+                </span>
               </TabsTrigger>
             </TabsList>
 

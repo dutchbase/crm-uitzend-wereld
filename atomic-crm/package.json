@@ -58,6 +58,7 @@
     "ra-core": "^5.13.3",
     "ra-data-fakerest": "^5.10.0",
     "ra-i18n-polyglot": "^5.13.3",
+    "ra-language-dutch": "^4.6.1",
     "ra-language-english": "^5.13.3",
     "ra-supabase-core": "^3.5.2",
     "ra-supabase-language-english": "^3.5.0",

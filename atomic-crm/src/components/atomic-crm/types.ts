@@ -26,6 +26,7 @@ export type SalesFormData = {
   disabled: boolean;
   role?: 'admin' | 'internal_recruiter' | 'call_agent' | 'agency_user' | 'read_only';  // Role from user_roles table
   company_id?: number;  // Company ID for agency_user role (links to public.companies via sales_id)
+  preferred_locale?: 'en' | 'nl';  // User's preferred language
 };
 
 export type Sale = {
@@ -48,6 +49,12 @@ export type Sale = {
    * @deprecated
    */
   password?: string;
+
+  /**
+   * User's preferred language for the UI
+   * Stored in the database and applied on login
+   */
+  preferred_locale?: 'en' | 'nl';
 } & Pick<RaRecord, "id">;
 
 export type Company = {

@@ -1,12 +1,14 @@
 import { useMutation } from "@tanstack/react-query";
-import { CircleX, Copy, Pencil, Save } from "lucide-react";
+import { CircleX, Copy, Globe, Pencil, Save } from "lucide-react";
 import {
   Form,
   useDataProvider,
   useGetIdentity,
   useGetOne,
+  useLocaleState,
   useNotify,
   useRecordContext,
+  useTranslate,
 } from "ra-core";
 import { useState } from "react";
 import { useFormState } from "react-hook-form";
@@ -15,11 +17,19 @@ import { TextInput } from "@/components/admin/text-input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { supportedLocales, type SupportedLocale } from "@/i18n";
 
 import ImageEditorField from "../misc/ImageEditorField";
 import type { CrmDataProvider } from "../providers/types";
@@ -32,6 +42,7 @@ export const SettingsPage = () => {
     id: identity?.id,
   });
   const notify = useNotify();
+  const translate = useTranslate();
   const dataProvider = useDataProvider<CrmDataProvider>();
 
   const { mutate } = useMutation({
@@ -46,10 +57,10 @@ export const SettingsPage = () => {
       refetchIdentity();
       refetchUser();
       setEditMode(false);
-      notify("Your profile has been updated");
+      notify(translate("crm.settings.profileUpdated"));
     },
     onError: (_) => {
-      notify("An error occurred. Please try again", {
+      notify(translate("crm.settings.errorOccurred"), {
         type: "error",
       });
     },
@@ -78,6 +89,7 @@ const SettingsForm = ({
   setEditMode: (value: boolean) => void;
 }) => {
   const notify = useNotify();
+  const translate = useTranslate();
   const record = useRecordContext<Sale>();
   const { identity, refetch } = useGetIdentity();
   const { isDirty } = useFormState();
@@ -92,7 +104,7 @@ const SettingsForm = ({
       return dataProvider.updatePassword(identity.id);
     },
     onSuccess: () => {
-      notify("A reset password email has been sent to your email address");
+      notify(translate("crm.settings.passwordResetSent"));
     },
     onError: (e) => {
       notify(`${e}`, {
@@ -111,10 +123,10 @@ const SettingsForm = ({
     },
     onSuccess: () => {
       refetch();
-      notify("Your profile has been updated");
+      notify(translate("crm.settings.profileUpdated"));
     },
     onError: () => {
-      notify("An error occurred. Please try again.");
+      notify(translate("crm.settings.errorOccurred"));
     },
   });
   if (!identity) return null;
@@ -133,7 +145,7 @@ const SettingsForm = ({
         <CardContent>
           <div className="mb-4 flex flex-row justify-between">
             <h2 className="text-xl font-semibold text-muted-foreground">
-              My info
+              {translate("crm.settings.myInfo")}
             </h2>
           </div>
 
@@ -157,7 +169,7 @@ const SettingsForm = ({
                   type="button"
                   onClick={handleClickOpenPasswordChange}
                 >
-                  Change password
+                  {translate("crm.settings.changePassword")}
                 </Button>
               </>
             )}
@@ -169,30 +181,33 @@ const SettingsForm = ({
               className="flex items-center"
             >
               {isEditMode ? <CircleX /> : <Pencil />}
-              {isEditMode ? "Cancel" : "Edit"}
+              {isEditMode
+                ? translate("crm.settings.cancel")
+                : translate("crm.settings.edit")}
             </Button>
 
             {isEditMode && (
               <Button type="submit" disabled={!isDirty} variant="outline">
                 <Save />
-                Save
+                {translate("crm.settings.save")}
               </Button>
             )}
           </div>
         </CardContent>
       </Card>
+
+      {/* Language Settings Card */}
+      <LanguageSettings />
+
       {import.meta.env.VITE_INBOUND_EMAIL && (
         <Card>
           <CardContent>
             <div className="space-y-4 justify-between">
               <h2 className="text-xl font-semibold text-muted-foreground">
-                Inbound email
+                {translate("crm.settings.inboundEmail")}
               </h2>
               <p className="text-sm text-muted-foreground">
-                You can start sending emails to your server's inbound email
-                address, e.g. by adding it to the
-                <b> Cc: </b> field. Atomic CRM will process the emails and add
-                notes to the corresponding contacts.
+                {translate("crm.settings.inboundEmailDescription")}
               </p>
               <CopyPaste />
             </div>
@@ -200,6 +215,80 @@ const SettingsForm = ({
         </Card>
       )}
     </div>
+  );
+};
+
+/**
+ * Language Settings Component
+ *
+ * Allows users to select their preferred language.
+ * Changes are saved to the database and applied immediately.
+ */
+const LanguageSettings = () => {
+  const translate = useTranslate();
+  const notify = useNotify();
+  const [locale, setLocale] = useLocaleState();
+  const { identity, refetch } = useGetIdentity();
+  const dataProvider = useDataProvider<CrmDataProvider>();
+
+  const { mutate: updateLocale, isPending } = useMutation({
+    mutationKey: ["updateLocale"],
+    mutationFn: async (newLocale: SupportedLocale) => {
+      if (!identity) {
+        throw new Error("User not found");
+      }
+      return dataProvider.salesUpdate(identity.id, {
+        preferred_locale: newLocale,
+      } as SalesFormData);
+    },
+    onSuccess: () => {
+      refetch();
+      notify(translate("crm.settings.profileUpdated"));
+    },
+    onError: () => {
+      notify(translate("crm.settings.errorOccurred"), { type: "error" });
+    },
+  });
+
+  const handleLocaleChange = (newLocale: string) => {
+    // Update the UI immediately
+    setLocale(newLocale);
+    // Save to database
+    updateLocale(newLocale as SupportedLocale);
+  };
+
+  return (
+    <Card>
+      <CardContent>
+        <div className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Globe className="h-5 w-5 text-muted-foreground" />
+            <h2 className="text-xl font-semibold text-muted-foreground">
+              {translate("crm.settings.language")}
+            </h2>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {translate("crm.settings.languageDescription")}
+          </p>
+          <Select
+            value={locale}
+            onValueChange={handleLocaleChange}
+            disabled={isPending}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder={translate("crm.settings.language")} />
+            </SelectTrigger>
+            <SelectContent>
+              {supportedLocales.map((loc) => (
+                <SelectItem key={loc.locale} value={loc.locale}>
+                  {loc.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </CardContent>
+    </Card>
   );
 };
 
@@ -222,6 +311,8 @@ const TextRender = ({
 
 const CopyPaste = () => {
   const [copied, setCopied] = useState(false);
+  const translate = useTranslate();
+
   const handleCopy = () => {
     setCopied(true);
     navigator.clipboard.writeText(import.meta.env.VITE_INBOUND_EMAIL);
@@ -246,7 +337,11 @@ const CopyPaste = () => {
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>{copied ? "Copied!" : "Copy"}</p>
+          <p>
+            {copied
+              ? translate("crm.settings.copied")
+              : translate("crm.settings.copy")}
+          </p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
