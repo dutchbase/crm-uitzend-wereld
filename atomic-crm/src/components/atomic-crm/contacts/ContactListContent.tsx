@@ -1,7 +1,7 @@
 import { formatRelative } from "date-fns";
 import { RecordContextProvider, useListContext } from "ra-core";
 import { type MouseEvent, useCallback } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { ReferenceField } from "@/components/admin/reference-field";
 import { TextField } from "@/components/admin/text-field";
 import { Checkbox } from "@/components/ui/checkbox";

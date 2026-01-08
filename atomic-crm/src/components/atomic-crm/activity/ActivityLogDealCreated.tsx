@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import type { RaRecord } from "ra-core";
 
 import { RelativeDate } from "../misc/RelativeDate";

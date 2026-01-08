@@ -12,7 +12,7 @@ import {
   useResourceContext,
   useTranslate,
 } from "ra-core";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import {
   Bookmark,
   BookmarkMinus,

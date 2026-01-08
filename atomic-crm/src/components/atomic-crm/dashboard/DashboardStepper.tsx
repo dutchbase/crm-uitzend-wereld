@@ -1,6 +1,6 @@
 import { CheckCircle, Circle } from "lucide-react";
 import type { Identifier } from "ra-core";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { CreateButton } from "@/components/admin/create-button";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";

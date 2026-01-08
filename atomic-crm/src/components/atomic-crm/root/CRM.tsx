@@ -6,7 +6,7 @@ import {
   type DataProvider,
 } from "ra-core";
 import { useEffect } from "react";
-import { Route } from "react-router";
+import { Route } from "react-router-dom";
 import { Admin } from "@/components/admin/admin";
 import { ForgotPasswordPage } from "@/components/supabase/forgot-password-page";
 import { SetPasswordPage } from "@/components/supabase/set-password-page";

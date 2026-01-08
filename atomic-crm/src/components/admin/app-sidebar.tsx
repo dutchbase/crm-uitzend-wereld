@@ -7,7 +7,7 @@ import {
   useResourceDefinitions,
   useTranslate,
 } from "ra-core";
-import { Link, useMatch } from "react-router";
+import { Link, useMatch } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,

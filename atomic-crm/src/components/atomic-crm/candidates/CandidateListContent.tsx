@@ -1,7 +1,7 @@
 import { formatDistance } from "date-fns";
 import { EyeOff, MapPin, Clock } from "lucide-react";
 import { RecordContextProvider, useListContext } from "ra-core";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 
 import type { CandidateFull } from "../types/candidates";

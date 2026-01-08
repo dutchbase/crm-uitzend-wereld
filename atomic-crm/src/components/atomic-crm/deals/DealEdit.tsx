@@ -5,7 +5,7 @@ import {
   useRecordContext,
   useRedirect,
 } from "ra-core";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { ReferenceField } from "@/components/admin/reference-field";
 import { Button } from "@/components/ui/button";

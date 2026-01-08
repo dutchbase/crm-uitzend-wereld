@@ -8,7 +8,7 @@ import {
   useResourceContext,
   Translate,
 } from "ra-core";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 export type EditButtonProps = {
   record?: RaRecord;

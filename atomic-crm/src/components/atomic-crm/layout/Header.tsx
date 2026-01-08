@@ -1,7 +1,7 @@
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Settings, Unlock, Search, Cog } from "lucide-react";
 import { CanAccess } from "ra-core";
-import { Link, matchPath, useLocation } from "react-router";
+import { Link, matchPath, useLocation } from "react-router-dom";
 import { RefreshButton } from "@/components/admin/refresh-button";
 import { ThemeModeToggle } from "@/components/admin/theme-mode-toggle";
 import { UserMenu } from "@/components/admin/user-menu";

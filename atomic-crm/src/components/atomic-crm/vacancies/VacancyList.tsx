@@ -8,7 +8,7 @@ import {
   useNotify,
   useRedirect,
 } from "ra-core";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import { CreateButton } from "@/components/admin/create-button";
 import { EditButton } from "@/components/admin/edit-button";
 import { DeleteButton } from "@/components/admin/delete-button";

@@ -1,6 +1,6 @@
 import { Users } from "lucide-react";
 import { useGetIdentity } from "ra-core";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
