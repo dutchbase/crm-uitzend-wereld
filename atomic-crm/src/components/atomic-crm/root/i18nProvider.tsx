@@ -61,6 +61,27 @@ const getMessagesForLocale = (locale: string) => {
   }
 };
 
+// LocalStorage key - must match the one in useUserLocale.ts
+const LOCALE_STORAGE_KEY = "crm_preferred_locale";
+
+/**
+ * Get initial locale from localStorage
+ *
+ * This runs BEFORE React renders, so it's safe from hook-related issues.
+ * Returns the stored locale if valid, otherwise returns defaultLocale.
+ */
+function getInitialLocale(): string {
+  try {
+    const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (stored && supportedLocales.some((l) => l.locale === stored)) {
+      return stored;
+    }
+  } catch {
+    // localStorage not available (SSR or privacy mode)
+  }
+  return defaultLocale;
+}
+
 /**
  * i18n Provider for the CRM application
  *
@@ -73,12 +94,16 @@ const getMessagesForLocale = (locale: string) => {
  * - Supabase authentication translations
  * - Custom CRM-specific translations
  *
+ * Initial locale is loaded from localStorage for instant language display.
+ * When user changes language in Settings, it's saved to both localStorage
+ * and database for persistence across sessions and devices.
+ *
  * allowMissing: true allows the app to continue even if some
  * translation keys are missing (useful during development)
  */
 export const i18nProvider = polyglotI18nProvider(
   getMessagesForLocale,
-  defaultLocale,
+  getInitialLocale(), // Read from localStorage on init
   supportedLocales.map((l) => ({ locale: l.locale, name: l.name })),
   { allowMissing: true }
 );
