@@ -30,6 +30,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { supportedLocales, type SupportedLocale } from "@/i18n";
+import { saveLocaleToStorage } from "@/hooks/useUserLocale";
 
 import ImageEditorField from "../misc/ImageEditorField";
 import type { CrmDataProvider } from "../providers/types";
@@ -251,10 +252,13 @@ const LanguageSettings = () => {
   });
 
   const handleLocaleChange = (newLocale: string) => {
+    const locale = newLocale as SupportedLocale;
     // Update the UI immediately
-    setLocale(newLocale);
-    // Save to database
-    updateLocale(newLocale as SupportedLocale);
+    setLocale(locale);
+    // Save to localStorage for fast loading on next app start
+    saveLocaleToStorage(locale);
+    // Save to database for cross-device sync
+    updateLocale(locale);
   };
 
   return (
